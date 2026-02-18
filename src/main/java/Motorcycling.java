@@ -1,6 +1,11 @@
 public class Motorcycling extends New {
     private String team;
 
+    public String getTeam()
+    {
+        return team;
+    }
+
     public Motorcycling(String editordni) {
         super(editordni);
     }

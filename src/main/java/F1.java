@@ -5,6 +5,11 @@ public class F1 extends New {
         super(editordni);
     }
 
+    public String getTeam()
+    {
+        return team;
+    }
+
     public void setTeam(String team)
     {
         this.team = team;

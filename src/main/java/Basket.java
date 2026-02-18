@@ -6,6 +6,16 @@ public class Basket extends New {
         super(editordni);
     }
 
+    public String getClub()
+    {
+        return club;
+    }
+
+    public String getCompetition()
+    {
+        return competition;
+    }
+
     public void setCompetition(String competition)
     {
         this.competition = competition;

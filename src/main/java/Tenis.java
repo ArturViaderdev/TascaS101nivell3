@@ -14,6 +14,16 @@ public class Tenis extends New {
         players.add(player);
     }
 
+    public String getCompetition()
+    {
+        return competition;
+    }
+
+    public ArrayList<String> getPlayers()
+    {
+        return players;
+    }
+
     public void setCompetition(String competition)
     {
         this.competition = competition;

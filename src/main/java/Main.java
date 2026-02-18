@@ -291,26 +291,48 @@ public class Main {
         String tipus = news.get(position).getType();
         if(tipus.equals("class Fooball"))
         {
-
+            Football noticia = (Football) news.get(position);
+            System.out.println("Tipus de noticia: Fútbol.");
+            System.out.println("Competició: " + noticia.getCompetition());
+            System.out.println("Club:" + noticia.getClub());
+            System.out.println("Jugador: " + noticia.getPlayer());
         }
         else if(tipus.equals("class Basket"))
         {
-
+            System.out.println("Tipus de noticia: Basket.");
+            Basket noticia = (Basket) news.get(position);
+            System.out.println("Competició: " + noticia.getCompetition());
+            System.out.println("Club:" + noticia.getClub());
         }
         else if(tipus.equals("class Tenis"))
         {
-
+            System.out.println("Tipus de noticis: Tenis");
+            Tenis noticia = (Tenis) news.get(position);
+            System.out.println("Competició: " + noticia.getCompetition());
+            showPlayers(noticia.getPlayers());
         }
         else if(tipus.equals("class F1"))
         {
-
+            System.out.println("Tipus de noticia: F1");
+            F1 noticia = (F1) news.get(position);
+            System.out.println("Escuderia: " + noticia.getTeam());
         }
         else if(tipus.equals("class Motorcycling"))
         {
-
+            System.out.println("Tipus de noticia: Motos");
+            Motorcycling noticia = (Motorcycling) news.get(position);
+            System.out.println("Equip: " + noticia.getTeam());
         }
+    }
 
-
+    private static void showPlayers(ArrayList<String> players)
+    {
+        int cont = 0;
+        while(cont<players.size())
+        {
+            System.out.println(players.get(cont));
+            cont++;
+        }
     }
 
     private static void shownewsDNI(String dni)
@@ -555,16 +577,61 @@ public class Main {
             {
                 System.out.println("Calcular la puntuació d'una noticia");
                 System.out.println("-----------------------------------");
+                System.out.println("Selecciona la noticia");
+                showNews();
+                try
+                {
+                    int choose = Integer.parseInt(scanner.nextLine());
+
+                    if(choose>0 && choose<=news.size()-1);
+                    {
+                        choose--;
+                        news.get(choose).CalculatePointsNew();
+                        System.out.println("Puntuació: " + news.get(choose).getPoints());
+                    }
+                }
+               catch(Exception ex)
+               {
+                   System.out.println("Error de entrada.");
+               }
             }
             else if(opcio.equals("7"))
             {
                 System.out.println("Calcular el preu d'una noticia");
                 System.out.println("------------------------------");
+                System.out.println("Selecciona la noticia");
+                showNews();
+                try
+                {
+                    int choose = Integer.parseInt(scanner.nextLine());
+
+                    if(choose>0 && choose<=news.size()-1);
+                    {
+                        choose--;
+                        news.get(choose).CalculatePriceNew();
+                        System.out.println("Preu: " + news.get(choose).getPrice());
+                    }
+                }
+                catch(Exception ex)
+                {
+                    System.out.println("Error de entrada.");
+                }
             }
 
         }while(!(opcio.equals("0")));
         System.out.println("Adeu, gràcies per utilitzar el programa.");
         System.exit(0);
+    }
+
+    private static void showNews()
+    {
+        int cont = 0;
+        while(cont<news.size())
+        {
+            System.out.println(Integer.toString(cont+1));
+            showNew(cont);
+            cont++;
+        }
     }
 
     private static void showeditors()

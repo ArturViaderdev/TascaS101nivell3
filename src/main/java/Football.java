@@ -3,6 +3,21 @@ public class Football extends New {
     private String club;
     private String player;
 
+    public String getCompetition()
+    {
+        return competition;
+    }
+
+    public String getClub()
+    {
+        return club;
+    }
+
+    public String getPlayer()
+    {
+        return player;
+    }
+
     public Football(String editordni) {
         super(editordni);
     }
