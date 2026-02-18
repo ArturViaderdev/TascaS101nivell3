@@ -1,4 +1,30 @@
-package PACKAGE_NAME;
+public class F1 extends New {
+    private String team;
 
-public class F1 {
+    public F1(String editordni) {
+        super(editordni);
+    }
+
+    public void setTeam(String team)
+    {
+        this.team = team;
+    }
+
+    @Override
+    public void CalculatePriceNew() {
+        this.setPrice(100);
+        if(team.equals("Ferrari") || team.equals("Mercedes"))
+        {
+            this.setPrice(this.getPrice()+50);
+        }
+    }
+
+    @Override
+    public void CalculatePointsNew() {
+        this.setPoints(4);
+        if(team.equals("Ferrari") || team.equals("Mercedes"))
+        {
+            this.setPoints(this.getPoints()+4);
+        }
+    }
 }
